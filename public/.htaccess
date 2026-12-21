@@ -22,7 +22,7 @@ RewriteRule ^(.*)/$ /$1 [L,R=301]
 RewriteCond %{HTTP_HOST} !localhost(?::\d+)?$ [NC]
 RewriteCond %{HTTP_HOST} !^qa\.
 RewriteCond %{HTTP_HOST} !^dev\.
-RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [OR]
 RewriteCond %{HTTP_HOST} !^www\.
 RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]
 
